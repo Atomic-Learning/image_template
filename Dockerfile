@@ -1,9 +1,8 @@
-# Base image: change the Python tag if you want a newer one later
-FROM python:3.13-slim
+# Base image: customize as needed for your use case
+FROM debian:bookworm-slim
 
 # Avoid interactive prompts
 ENV DEBIAN_FRONTEND=noninteractive
-ENV PYTHONUNBUFFERED=1
 
 # Install minimal system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -20,7 +19,5 @@ RUN useradd -m -u ${UID} ${USER} || true
 # Switch to that user
 USER ${USER}
 
-# Upgrade pip and install the Python packages
-# Using --prefer-binary and --no-cache-dir helps keep the image smaller and pulls wheels when available.
-RUN python -m pip install --upgrade pip setuptools wheel \
- && pip --no-cache-dir install --prefer-binary numpy scipy matplotlib pandas ipykernel
+# Add your package installations or configuration here
+RUN echo "Image setup complete"
