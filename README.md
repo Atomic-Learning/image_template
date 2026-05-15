@@ -16,7 +16,7 @@ When this template is used, you should delete this section and the description a
 
 # Introduction
 
-This repository contains a Docker image that serves as a base for development and deployment. The image is built using a `Dockerfile` that specifies the base image and any additional tools or packages installed. The image may be used with the image name `ghcr.io/Atomic-Learning/<repository>:latest` or with a specific tag based on the commit SHA.
+This repository contains a Docker image that serves as a base for development and deployment. The image is built using a `Dockerfile` that specifies the base image and any additional tools or packages installed. The image may be used with the image name `ghcr.io/atomic-learning/<repository>:latest` or with a specific tag based on the commit SHA.
 
 # Image Description
 
