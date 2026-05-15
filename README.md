@@ -1,23 +1,35 @@
-# Description
+# Image Template
 
-This repo acts as a template for building and pushing Docker images to GitHub Container Registry (GHCR) using GitHub Actions. It includes a sample Dockerfile and a GitHub Actions workflow that builds and pushes the image whenever changes are pushed to the repository.
+This repository is a template for building and publishing Docker images to GitHub Container Registry (GHCR).
 
-## Editing the Published Image
+## What Child Repositories Usually Edit
 
-To edit the published image, you can modify the `Dockerfile` in the root of the repository. This file defines the instructions for building the Docker image. No other files need to be edited to affect the published image. If you want to test the image, you can use the `devcontainer.json` file in the `.devcontainer` directory to set up a development container that uses the image built from the `Dockerfile`. This allows you to work with the image locally before pushing changes to GitHub.
+- [Dockerfile](Dockerfile): choose a base image and install only what that image needs.
+- [README.md](README.md): describe what the image is for and what is installed.
 
-## Building and Pushing the Image
+The workflow in [.github/workflows/build-and-push.yml](.github/workflows/build-and-push.yml) tags images as:
 
-The GitHub Actions workflow defined in `.github/workflows/build-and-push.yml` will automatically build and push the Docker image to GHCR whenever changes are pushed to the repository. The workflow uses the `docker/build-push-action` to build the image from the `Dockerfile` and push it to GHCR with tags based on the repository name and commit SHA.
+- `ghcr.io/<org>/<repo>:latest`
+- `ghcr.io/<org>/<repo>:<commit-sha>`
 
-# Editing this Readme
+with org and repo names normalized to lowercase.
 
-When this template is used, you should delete this section and the description above, and complete the sections below with a description of the image. Including the base image used and descriptions of any tools, packages, etc installed in the image would be useful.
+## Template Conventions
 
-# Introduction
+- Keep defaults lean. Only install tools required by almost all use cases.
+- Keep `git` installed if the image is intended for Codespaces workflows.
+- Do not set a non-root `remoteUser` in [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) unless that user is created in [Dockerfile](Dockerfile).
+- Add language/runtime-specific dependencies only in child repositories.
 
-This repository contains a Docker image that serves as a base for development and deployment. The image is built using a `Dockerfile` that specifies the base image and any additional tools or packages installed. The image may be used with the image name `ghcr.io/atomic-learning/<repository>:latest` or with a specific tag based on the commit SHA.
+## Local Image Development
 
-# Image Description
+The dev container in [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) builds from [Dockerfile](Dockerfile), so local testing uses your current Dockerfile changes.
 
-Complete this section.
+## Notes for This Template Repository
+
+- Keep GitHub Actions disabled in this template repository if you do not want the template itself to publish.
+- Child repositories can keep Actions enabled to publish automatically.
+
+# Adapting this README for Child Repositories
+
+It is advised to delete the content of this README and replace it with a description of what the image is for and what is installed. The content above is more relevant to maintainers of the template than to users of child repositories.
